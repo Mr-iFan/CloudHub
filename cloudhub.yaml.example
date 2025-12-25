@@ -1,0 +1,37 @@
+# CloudHub 配置文件示例
+# 复制此文件为 cloudhub.yaml 并根据实际情况修改
+
+accounts:
+  # 阿里云 OSS 账号示例
+  - name: aliyun-prod
+    provider: oss           # 存储厂商: cos | oss | minio
+    endpoint: oss-cn-hangzhou.aliyuncs.com
+    access_key: YOUR_ACCESS_KEY
+    secret_key: YOUR_SECRET_KEY
+    buckets:                # 可选，限制显示的 bucket 列表
+      - my-bucket
+      - my-backup
+
+  # 腾讯云 COS 账号示例
+  - name: tencent-dev
+    provider: cos
+    endpoint: cos.ap-guangzhou.myqcloud.com
+    access_key: YOUR_ACCESS_KEY
+    secret_key: YOUR_SECRET_KEY
+
+  # MinIO 账号示例
+  - name: local-minio
+    provider: minio
+    endpoint: localhost:9000
+    access_key: minioadmin
+    secret_key: minioadmin
+    use_ssl: false          # MinIO 特有配置
+
+# 全局设置
+settings:
+  page_size: 100            # 每页显示的对象数量
+  download_dir: ./downloads # 默认下载目录
+  max_concurrent: 5         # 最大并发上传/下载数
+  log_level: info           # 日志级别: debug | info | warn | error
+  download_max_size: 10MB   # 下载确认阈值，超过此大小需确认，支持: B, KB, MB, GB, TB (留空则不需确认)
+
